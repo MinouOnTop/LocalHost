@@ -120,6 +120,20 @@ local entries = {
 		end,
 	},
 	{
+		name = "Emergency Response: Liberty County",
+		placeIds = { 2534724415 },
+		gameIds = { 903807016 },
+		keywords = { "liberty county", "emergency response" },
+		files = { "ERLC_Hub.lua" },
+		detect = function()
+			local remotes = replicatedStorage:FindFirstChild("Remotes")
+			local qa = remotes and remotes:FindFirstChild("QA")
+			return replicatedStorage:FindFirstChild("FE") ~= nil
+				and qa ~= nil
+				and qa:FindFirstChild("SubmitClientLogs") ~= nil
+		end,
+	},
+	{
 		name = "Fight In A Town",
 		placeIds = { 8839087061 },
 		gameIds = { 3347009580 },
