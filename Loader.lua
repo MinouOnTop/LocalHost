@@ -21,7 +21,9 @@ local REMOTE_BASE_URL = "https://raw.githubusercontent.com/MinouOnTop/LocalHost/
 -- Services.
 local marketplaceService = game:GetService("MarketplaceService")
 local playersService = game:GetService("Players")
+local replicatedFirst = game:GetService("ReplicatedFirst")
 local replicatedStorage = game:GetService("ReplicatedStorage")
+local starterGui = game:GetService("StarterGui")
 local workspaceService = game:GetService("Workspace")
 
 -- State.
@@ -40,7 +42,7 @@ local entries = {
 	{
 		name = "Project Baki",
 		placeIds = { 5951002734 },
-		gameIds = {},
+		gameIds = { 2139712082 },
 		keywords = { "project baki" },
 		files = { "ProjectBaki_Hub.lua" },
 		detect = function()
@@ -50,7 +52,7 @@ local entries = {
 	{
 		name = "DBLF",
 		placeIds = { 14708667104, 7446466648 },
-		gameIds = {},
+		gameIds = { 2900817893 },
 		keywords = { "dblf", "dragon ball: legendary forces", "legendary forces" },
 		files = { "DBLF_Hub.lua" },
 		detect = function()
@@ -60,18 +62,20 @@ local entries = {
 	},
 	{
 		name = "Apocalypse Rising",
-		placeIds = { 863266079 },
-		gameIds = {},
-		keywords = { "apocalypse rising" },
+		placeIds = { 863266079, 90014710188160 },
+		gameIds = { 358276974 },
+		keywords = { "apocalypse rising", "beta map" },
 		files = { "Apocalypse_rising_Hub.lua" },
 		detect = function()
-			return false
+			return replicatedFirst:FindFirstChild("Framework") ~= nil
+				and workspaceService:FindFirstChild("Zombies") ~= nil
+				and workspaceService:FindFirstChild("Vehicles") ~= nil
 		end,
 	},
 	{
 		name = "BloxStrike",
 		placeIds = { 114234929420007 },
-		gameIds = {},
+		gameIds = { 7633926880 },
 		keywords = { "bloxstrike", "blox strike" },
 		files = { "BloxStrike_Hub.lua" },
 		detect = function()
@@ -95,7 +99,7 @@ local entries = {
 	{
 		name = "Cold War",
 		placeIds = { 13687899540 },
-		gameIds = {},
+		gameIds = { 4750561026 },
 		keywords = { "cold war" },
 		files = { "ColdWar_Hub.lua" },
 		detect = function()
@@ -107,7 +111,7 @@ local entries = {
 	{
 		name = "Electric State",
 		placeIds = { 2262441883 },
-		gameIds = {},
+		gameIds = { 785394798 },
 		keywords = { "electric state" },
 		files = { "ElectricState_hub.lua" },
 		detect = function()
@@ -118,7 +122,7 @@ local entries = {
 	{
 		name = "Fight In A Town",
 		placeIds = { 8839087061 },
-		gameIds = {},
+		gameIds = { 3347009580 },
 		keywords = { "fight in a town" },
 		files = { "FightInATown_hub.lua" },
 		detect = function()
@@ -132,7 +136,7 @@ local entries = {
 	{
 		name = "Hypershot",
 		placeIds = { 17516596118 },
-		gameIds = {},
+		gameIds = { 5995470825 },
 		keywords = { "hypershot" },
 		files = { "Hypershot_hub.lua" },
 		detect = function()
@@ -143,7 +147,7 @@ local entries = {
 	{
 		name = "Jujutsu Infinite",
 		placeIds = { 10450270085 },
-		gameIds = {},
+		gameIds = { 3808223175 },
 		keywords = { "jujutsu infinite" },
 		files = { "JujutsuInfinite_Hub.lua" },
 		detect = function()
@@ -155,7 +159,7 @@ local entries = {
 	{
 		name = "KAT",
 		placeIds = { 621129760 },
-		gameIds = {},
+		gameIds = { 254394801 },
 		keywords = { "knife ability test", "kat" },
 		files = { "KAT_Hub.lua" },
 		detect = function()
@@ -189,7 +193,7 @@ local entries = {
 	{
 		name = "TTK",
 		placeIds = { 120189115846709 },
-		gameIds = {},
+		gameIds = { 10090256806 },
 		keywords = { "ttk" },
 		files = { "TTK_Hub.lua" },
 		detect = function()
@@ -201,7 +205,7 @@ local entries = {
 	{
 		name = "Violence District",
 		placeIds = { 93978595733734 },
-		gameIds = {},
+		gameIds = { 6739698191 },
 		keywords = { "violence district" },
 		files = { "ViolenceDistrict_Hub.txt" },
 		detect = function()
@@ -233,10 +237,20 @@ local function fetchUrl(url)
 	return game:HttpGet(url)
 end
 
----Read a script from local executor workspace or remote base URL.
+---Read a script from the remote base URL first, falling back to local files.
 ---@param fileName string
 ---@return string
 local function readScriptSource(fileName)
+	local remoteErr = nil
+	if REMOTE_BASE_URL ~= "" then
+		local encodedName = string.gsub(fileName, " ", "%%20")
+		local ok, remoteSource = pcall(fetchUrl, REMOTE_BASE_URL .. encodedName)
+		if ok and type(remoteSource) == "string" and remoteSource ~= "" then
+			return remoteSource
+		end
+		remoteErr = remoteSource
+	end
+
 	if isfile and readfile then
 		local folderPath = LOCAL_FOLDER ~= "" and (LOCAL_FOLDER .. "/" .. fileName) or fileName
 		if isfile(folderPath) then
@@ -247,12 +261,7 @@ local function readScriptSource(fileName)
 		end
 	end
 
-	if REMOTE_BASE_URL ~= "" then
-		local encodedName = string.gsub(fileName, " ", "%%20")
-		return fetchUrl(REMOTE_BASE_URL .. encodedName)
-	end
-
-	error("Script file not found locally or remotely: " .. tostring(fileName))
+	error("Failed to load " .. tostring(fileName) .. (remoteErr and (": " .. tostring(remoteErr)) or ""))
 end
 
 ---Execute a script entry's file list in order.
@@ -260,7 +269,7 @@ end
 local function runEntry(entry)
 	for _, fileName in ipairs(entry.files) do
 		local source = readScriptSource(fileName)
-		local chunk, compileErr = loadstring(source, "@" .. fileName)
+		local chunk, compileErr = loadstring(source)
 		if not chunk then
 			error("Failed to compile " .. fileName .. ": " .. tostring(compileErr))
 		end
@@ -317,6 +326,18 @@ local function detectEntry()
 	return nil
 end
 
+---Notify the user softly without opening a script picker.
+---@param message string
+local function notifyStatus(message)
+	pcall(function()
+		starterGui:SetCore("SendNotification", {
+			Title = "LocalHost Loader",
+			Text = message,
+			Duration = 5,
+		})
+	end)
+end
+
 ---Initialize the loader and silently execute the matching game hub.
 local function initializeLoader()
 	if not game:IsLoaded() then
@@ -330,7 +351,9 @@ local function initializeLoader()
 		return
 	end
 
-	warn("[LocalHost Loader] Unsupported game (PlaceId " .. tostring(game.PlaceId) .. ").")
+	local msg = "Unsupported game (PlaceId " .. tostring(game.PlaceId) .. ")."
+	warn("[LocalHost Loader] " .. msg)
+	notifyStatus(msg)
 end
 
 ---This is called when initialization errors.
@@ -339,6 +362,7 @@ local function onInitializeError(err)
 	warn("Failed to initialize LocalHost Loader.")
 	warn(err)
 	warn(debug.traceback())
+	notifyStatus("Error: " .. tostring(err))
 end
 
 shared.LocalHostLoader = Loader
