@@ -29,43 +29,11 @@ local workspaceService = game:GetService("Workspace")
 -- State.
 local entries = {
 	{
-		name = "Military Tycoon",
-		placeIds = { 7180042682 },
-		gameIds = { 2788648141 },
-		keywords = { "military tycoon" },
-		files = { "MilitaryTycoon_Hub.lua" },
-		detect = function()
-			local events = replicatedStorage:FindFirstChild("Events")
-			return workspaceService:FindFirstChild("PlayerTycoons") ~= nil and events ~= nil and events:FindFirstChild("CC") ~= nil
-		end,
-	},
-	{
-		name = "Project Baki",
-		placeIds = { 5951002734 },
-		gameIds = { 2139712082 },
-		keywords = { "project baki" },
-		files = { "ProjectBaki_Hub.lua" },
-		detect = function()
-			return replicatedStorage:FindFirstChild("FrankHitboxReport") ~= nil
-		end,
-	},
-	{
-		name = "DBLF",
-		placeIds = { 14708667104, 7446466648 },
-		gameIds = { 2900817893 },
-		keywords = { "dblf", "dragon ball: legendary forces", "legendary forces" },
-		files = { "DBLF_Hub.lua" },
-		detect = function()
-			local remotes = replicatedStorage:FindFirstChild("Remotes")
-			return remotes ~= nil and remotes:FindFirstChild("AdminPanelAudit") ~= nil and remotes:FindFirstChild("ClientSpeedChanger") ~= nil
-		end,
-	},
-	{
-		name = "Apocalypse Rising",
+		name = "Apocalypse Rising 2",
 		placeIds = { 863266079, 90014710188160 },
 		gameIds = { 358276974 },
 		keywords = { "apocalypse rising", "beta map" },
-		files = { "Apocalypse_rising_Hub.lua" },
+		urls = { "https://api.luarmor.net/files/v4/loaders/f409b3f6ace0bec61f1f836ba63236aa.lua" },
 		detect = function()
 			return replicatedFirst:FindFirstChild("Framework") ~= nil
 				and workspaceService:FindFirstChild("Zombies") ~= nil
@@ -77,23 +45,10 @@ local entries = {
 		placeIds = { 114234929420007 },
 		gameIds = { 7633926880 },
 		keywords = { "bloxstrike", "blox strike" },
-		files = { "BloxStrike_Hub.lua" },
+		urls = { "https://api.luarmor.net/files/v4/loaders/6904f1ba72e43f1b4293ace303b69213.lua" },
 		detect = function()
 			local remotes = replicatedStorage:FindFirstChild("Remotes")
 			return remotes ~= nil and remotes:FindFirstChild("BAC") ~= nil
-		end,
-	},
-	{
-		name = "Chess Bot",
-		placeIds = { 6096593129, 107293527715424 },
-		gameIds = {},
-		keywords = { "chess" },
-		files = { "ChessBot_hub.lua" },
-		detect = function()
-			local lp = playersService.LocalPlayer
-			local gui = lp and lp:FindFirstChild("PlayerGui")
-			local client = gui and gui:FindFirstChild("Client")
-			return client ~= nil and client:FindFirstChild("MatchClient") ~= nil
 		end,
 	},
 	{
@@ -101,7 +56,7 @@ local entries = {
 		placeIds = { 13687899540 },
 		gameIds = { 4750561026 },
 		keywords = { "cold war" },
-		files = { "ColdWar_Hub.lua" },
+		urls = { "https://api.luarmor.net/files/v4/loaders/547ef686e8bf9ef8a03e312a7396a718.lua" },
 		detect = function()
 			local lp = playersService.LocalPlayer
 			local ps = lp and lp:FindFirstChild("PlayerScripts")
@@ -109,61 +64,11 @@ local entries = {
 		end,
 	},
 	{
-		name = "Electric State",
-		placeIds = { 2262441883 },
-		gameIds = { 785394798 },
-		keywords = { "electric state" },
-		files = { "ElectricState_hub.lua" },
-		detect = function()
-			local events = replicatedStorage:FindFirstChild("Events")
-			return events ~= nil and events:FindFirstChild("MenuActionEvent") ~= nil and events:FindFirstChild("ToolsEvent") ~= nil
-		end,
-	},
-	{
-		name = "Emergency Response: Liberty County",
-		placeIds = { 2534724415 },
-		gameIds = { 903807016 },
-		keywords = { "liberty county", "emergency response" },
-		files = { "ERLC_Hub.lua" },
-		detect = function()
-			local remotes = replicatedStorage:FindFirstChild("Remotes")
-			local qa = remotes and remotes:FindFirstChild("QA")
-			return replicatedStorage:FindFirstChild("FE") ~= nil
-				and qa ~= nil
-				and qa:FindFirstChild("SubmitClientLogs") ~= nil
-		end,
-	},
-	{
-		name = "Fight In A Town",
-		placeIds = { 8839087061 },
-		gameIds = { 3347009580 },
-		keywords = { "fight in a town" },
-		files = { "FightInATown_hub.lua" },
-		detect = function()
-			local lp = playersService.LocalPlayer
-			local ps = lp and lp:FindFirstChild("PlayerScripts")
-			local client = ps and ps:FindFirstChild("Client")
-			local controllers = client and client:FindFirstChild("Controllers")
-			return controllers ~= nil and controllers:FindFirstChild("CharacterReplicationController") ~= nil
-		end,
-	},
-	{
-		name = "Hypershot",
-		placeIds = { 17516596118 },
-		gameIds = { 5995470825 },
-		keywords = { "hypershot" },
-		files = { "Hypershot_hub.lua" },
-		detect = function()
-			local entity = replicatedStorage:FindFirstChild("Entity")
-			return entity ~= nil and entity:FindFirstChild("EntityClient") ~= nil and entity:FindFirstChild("Hitboxes") ~= nil
-		end,
-	},
-	{
 		name = "Jujutsu Infinite",
 		placeIds = { 10450270085 },
 		gameIds = { 3808223175 },
 		keywords = { "jujutsu infinite" },
-		files = { "JujutsuInfinite_Hub.lua" },
+		urls = { "https://api.luarmor.net/files/v4/loaders/1faa102d2481814e81fe50be0be90a58.lua" },
 		detect = function()
 			local objects = workspaceService:FindFirstChild("Objects")
 			local remotes = replicatedStorage:FindFirstChild("Remotes")
@@ -171,16 +76,14 @@ local entries = {
 		end,
 	},
 	{
-		name = "KAT",
-		placeIds = { 621129760 },
-		gameIds = { 254394801 },
-		keywords = { "knife ability test", "kat" },
-		files = { "KAT_Hub.lua" },
+		name = "Military Tycoon",
+		placeIds = { 7180042682 },
+		gameIds = { 2788648141 },
+		keywords = { "military tycoon" },
+		urls = { "https://api.luarmor.net/files/v4/loaders/e9aa460a4189367196e41fe1d4f37a0c.lua" },
 		detect = function()
-			local lp = playersService.LocalPlayer
-			local gui = lp and lp:FindFirstChild("PlayerGui")
-			local gameUi = gui and gui:FindFirstChild("GameUI")
-			return workspaceService:FindFirstChild("WorldIgnore") ~= nil and gameUi ~= nil and gameUi:FindFirstChild("Barrier") ~= nil
+			local events = replicatedStorage:FindFirstChild("Events")
+			return workspaceService:FindFirstChild("PlayerTycoons") ~= nil and events ~= nil and events:FindFirstChild("CC") ~= nil
 		end,
 	},
 	{
@@ -188,20 +91,10 @@ local entries = {
 		placeIds = { 114307646578245 },
 		gameIds = {},
 		keywords = { "street life" },
-		files = { "StreetLifeRemastered_hub.lua" },
+		urls = { "https://api.luarmor.net/files/v4/loaders/ad63ca55b6cc86ea3ea2a97d01fba929.lua" },
 		detect = function()
 			local modules = replicatedStorage:FindFirstChild("Modules")
 			return modules ~= nil and modules:FindFirstChild("StretchAim") ~= nil
-		end,
-	},
-	{
-		name = "Super Nations",
-		placeIds = { 10658258369 },
-		gameIds = {},
-		keywords = { "super nations", "supernations" },
-		files = { "SuperNations_hub.lua" },
-		detect = function()
-			return replicatedStorage:FindFirstChild("ResourceRemotes") ~= nil and replicatedStorage:FindFirstChild("HitboxConfig") ~= nil
 		end,
 	},
 	{
@@ -209,7 +102,7 @@ local entries = {
 		placeIds = { 120189115846709 },
 		gameIds = { 10090256806 },
 		keywords = { "ttk" },
-		files = { "TTK_Hub.lua" },
+		urls = { "https://api.luarmor.net/files/v4/loaders/ab2fbbd49ac85560730314c1b74b1196.lua" },
 		detect = function()
 			local remotes = replicatedStorage:FindFirstChild("Remotes")
 			local combat = remotes and remotes:FindFirstChild("Combat")
@@ -217,15 +110,14 @@ local entries = {
 		end,
 	},
 	{
-		name = "Violence District",
-		placeIds = { 93978595733734 },
-		gameIds = { 6739698191 },
-		keywords = { "violence district" },
-		files = { "ViolenceDistrict_Hub.txt" },
+		name = "Voxel Wars",
+		placeIds = { 78884249003161 },
+		gameIds = { 10773416193 },
+		keywords = { "voxel wars", "voxelwars" },
+		urls = { "https://api.luarmor.net/files/v4/loaders/a87315d95234f166ef5018fbd9d86de3.lua" },
 		detect = function()
-			local remotes = replicatedStorage:FindFirstChild("Remotes")
-			local killers = remotes and remotes:FindFirstChild("Killers")
-			return killers ~= nil and killers:FindFirstChild("FlingReport") ~= nil
+			local voxel = replicatedStorage:FindFirstChild("Voxel")
+			return voxel ~= nil and voxel:FindFirstChild("VR") ~= nil and replicatedStorage:FindFirstChild("Game") ~= nil
 		end,
 	},
 }
@@ -236,16 +128,14 @@ local entries = {
 local function fetchUrl(url)
 	local req = request or http_request or (syn and syn.request)
 	if req then
-		local response = req({
+		local ok, response = pcall(req, {
 			Url = url,
 			Method = "GET",
 		})
 
-		if not response or (response.StatusCode and response.StatusCode >= 400) then
-			error("HTTP request failed for " .. tostring(url))
+		if ok and response and (not response.StatusCode or response.StatusCode < 400) and type(response.Body) == "string" and response.Body ~= "" then
+			return response.Body
 		end
-
-		return response.Body
 	end
 
 	return game:HttpGet(url)
@@ -278,19 +168,33 @@ local function readScriptSource(fileName)
 	error("Failed to load " .. tostring(fileName) .. (remoteErr and (": " .. tostring(remoteErr)) or ""))
 end
 
----Execute a script entry's file list in order.
+---Compile and execute a Lua source string with labeled errors.
+---@param source string
+---@param label string
+local function executeSource(source, label)
+	local chunk, compileErr = loadstring(source)
+	if not chunk then
+		error("Failed to compile " .. label .. ": " .. tostring(compileErr))
+	end
+
+	local ok, runErr = pcall(chunk)
+	if not ok then
+		error("Runtime error in " .. label .. ": " .. tostring(runErr))
+	end
+end
+
+---Execute a script entry's URL list or file list in order.
 ---@param entry table
 local function runEntry(entry)
-	for _, fileName in ipairs(entry.files) do
-		local source = readScriptSource(fileName)
-		local chunk, compileErr = loadstring(source)
-		if not chunk then
-			error("Failed to compile " .. fileName .. ": " .. tostring(compileErr))
+	if entry.urls then
+		for _, url in ipairs(entry.urls) do
+			executeSource(fetchUrl(url), entry.name)
 		end
+	end
 
-		local ok, runErr = pcall(chunk)
-		if not ok then
-			error("Runtime error in " .. fileName .. ": " .. tostring(runErr))
+	if entry.files then
+		for _, fileName in ipairs(entry.files) do
+			executeSource(readScriptSource(fileName), fileName)
 		end
 	end
 end
