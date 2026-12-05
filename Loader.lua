@@ -65,17 +65,6 @@ local entries = {
 		end,
 	},
 	{
-		name = "Military Tycoon",
-		placeIds = { 7180042682 },
-		gameIds = { 2788648141 },
-		keywords = { "military tycoon" },
-		urls = { "https://api.luarmor.net/files/v4/loaders/e9aa460a4189367196e41fe1d4f37a0c.lua" },
-		detect = function()
-			local events = replicatedStorage:FindFirstChild("Events")
-			return workspaceService:FindFirstChild("PlayerTycoons") ~= nil and events ~= nil and events:FindFirstChild("CC") ~= nil
-		end,
-	},
-	{
 		name = "Rivals",
 		placeIds = { 17625359962, 18126510175, 71874690745115, 117398147513099, 129604661913557, 133215910299950 },
 		gameIds = { 6035872082 },
@@ -93,8 +82,8 @@ local entries = {
 	},
 	{
 		name = "Street Life Remastered",
-		placeIds = { 114307646578245 },
-		gameIds = {},
+		placeIds = { 71600459831333 },
+		gameIds = { 6726637224 },
 		keywords = { "street life" },
 		urls = { "https://api.luarmor.net/files/v4/loaders/ad63ca55b6cc86ea3ea2a97d01fba929.lua" },
 		detect = function()
@@ -119,6 +108,11 @@ local entries = {
 ---@param url string
 ---@return string
 local function fetchUrl(url)
+	local okGet, body = pcall(game.HttpGet, game, url)
+	if okGet and type(body) == "string" and body ~= "" then
+		return body
+	end
+
 	local req = request or http_request or (syn and syn.request)
 	if req then
 		local ok, response = pcall(req, {
@@ -131,7 +125,7 @@ local function fetchUrl(url)
 		end
 	end
 
-	return game:HttpGet(url)
+	error("Failed to fetch " .. tostring(url))
 end
 
 ---Read a script from the remote base URL first, falling back to local files.
