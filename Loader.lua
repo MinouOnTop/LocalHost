@@ -41,17 +41,6 @@ local entries = {
 		end,
 	},
 	{
-		name = "BloxStrike",
-		placeIds = { 114234929420007 },
-		gameIds = { 7633926880 },
-		keywords = { "bloxstrike", "blox strike" },
-		urls = { "https://api.luarmor.net/files/v4/loaders/6904f1ba72e43f1b4293ace303b69213.lua" },
-		detect = function()
-			local remotes = replicatedStorage:FindFirstChild("Remotes")
-			return remotes ~= nil and remotes:FindFirstChild("BAC") ~= nil
-		end,
-	},
-	{
 		name = "Cold War",
 		placeIds = { 13687899540 },
 		gameIds = { 4750561026 },
@@ -87,6 +76,22 @@ local entries = {
 		end,
 	},
 	{
+		name = "Rivals",
+		placeIds = { 17625359962, 18126510175, 71874690745115, 117398147513099, 129604661913557, 133215910299950 },
+		gameIds = { 6035872082 },
+		keywords = { "rivals" },
+		urls = { "https://api.luarmor.net/files/v4/loaders/7e7f66ad6f6f57521fabe28f8d674eb1.lua" },
+		detect = function()
+			local modules = replicatedStorage:FindFirstChild("Modules")
+			local remotes = replicatedStorage:FindFirstChild("Remotes")
+			local dataFolder = remotes and remotes:FindFirstChild("Data")
+			return modules ~= nil
+				and modules:FindFirstChild("ItemLibrary") ~= nil
+				and dataFolder ~= nil
+				and dataFolder:FindFirstChild("RedeemCode") ~= nil
+		end,
+	},
+	{
 		name = "Street Life Remastered",
 		placeIds = { 114307646578245 },
 		gameIds = {},
@@ -95,18 +100,6 @@ local entries = {
 		detect = function()
 			local modules = replicatedStorage:FindFirstChild("Modules")
 			return modules ~= nil and modules:FindFirstChild("StretchAim") ~= nil
-		end,
-	},
-	{
-		name = "TTK",
-		placeIds = { 120189115846709 },
-		gameIds = { 10090256806 },
-		keywords = { "ttk" },
-		urls = { "https://api.luarmor.net/files/v4/loaders/ab2fbbd49ac85560730314c1b74b1196.lua" },
-		detect = function()
-			local remotes = replicatedStorage:FindFirstChild("Remotes")
-			local combat = remotes and remotes:FindFirstChild("Combat")
-			return combat ~= nil and combat:FindFirstChild("TickHoldFlag") ~= nil
 		end,
 	},
 	{
