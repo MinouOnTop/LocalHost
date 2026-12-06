@@ -41,6 +41,18 @@ local entries = {
 		end,
 	},
 	{
+		name = "Basketball Zero",
+		placeIds = { 129230994638464 },
+		gameIds = { 7028566528 },
+		keywords = { "basketball: zero", "basketball zero" },
+		urls = { "https://api.luarmor.net/files/v4/loaders/da2caa12de17d18a58bb9244ae3380a5.lua" },
+		detect = function()
+			return replicatedStorage:FindFirstChild("Basketball") ~= nil
+				and workspaceService:FindFirstChild("Hoops") ~= nil
+				and replicatedStorage:FindFirstChild("Controllers") ~= nil
+		end,
+	},
+	{
 		name = "Cold War",
 		placeIds = { 13687899540 },
 		gameIds = { 4750561026 },
