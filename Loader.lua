@@ -92,28 +92,6 @@ local entries = {
 				and dataFolder:FindFirstChild("RedeemCode") ~= nil
 		end,
 	},
-	{
-		name = "Street Life Remastered",
-		placeIds = { 71600459831333 },
-		gameIds = { 6726637224 },
-		keywords = { "street life" },
-		urls = { "https://api.luarmor.net/files/v4/loaders/ad63ca55b6cc86ea3ea2a97d01fba929.lua" },
-		detect = function()
-			local modules = replicatedStorage:FindFirstChild("Modules")
-			return modules ~= nil and modules:FindFirstChild("StretchAim") ~= nil
-		end,
-	},
-	{
-		name = "Voxel Wars",
-		placeIds = { 78884249003161 },
-		gameIds = { 10773416193 },
-		keywords = { "voxel wars", "voxelwars" },
-		urls = { "https://api.luarmor.net/files/v4/loaders/a87315d95234f166ef5018fbd9d86de3.lua" },
-		detect = function()
-			local voxel = replicatedStorage:FindFirstChild("Voxel")
-			return voxel ~= nil and voxel:FindFirstChild("VR") ~= nil and replicatedStorage:FindFirstChild("Game") ~= nil
-		end,
-	},
 }
 
 ---Fetch remote text using the executor custom request function.
