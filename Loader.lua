@@ -94,23 +94,30 @@ local entries = {
 	},
 }
 
----Fetch remote text using the executor custom request function first.
+---Fetch remote text, using game:HttpGet for Luarmor endpoints that require Roblox headers.
 ---@param url string
 ---@return string
 local function fetchUrl(url)
+	if string.find(url, "api.luarmor.net", 1, true) then
+		local okGet, body = pcall(game.HttpGet, game, url)
+		if okGet and type(body) == "string" and body ~= "" and not string.match(body, "^%s*<") then
+			return body
+		end
+	end
+
 	local req = request or http_request or (syn and syn.request)
 	if req then
 		local ok, response = pcall(req, {
 			Url = url,
 			Method = "GET",
 		})
-		if ok and response and (not response.StatusCode or response.StatusCode < 400) and type(response.Body) == "string" and response.Body ~= "" then
+		if ok and response and (not response.StatusCode or response.StatusCode < 400) and type(response.Body) == "string" and response.Body ~= "" and not string.match(response.Body, "^%s*<") then
 			return response.Body
 		end
 	end
 
 	local okGet, body = pcall(game.HttpGet, game, url)
-	if okGet and type(body) == "string" and body ~= "" then
+	if okGet and type(body) == "string" and body ~= "" and not string.match(body, "^%s*<") then
 		return body
 	end
 
