@@ -97,7 +97,7 @@ local entries = {
 		placeIds = { 18337464872 },
 		gameIds = {},
 		keywords = {},
-		files = { "WeakLegacy2_Hub.lua" },
+		urls = { "https://api.luarmor.net/files/v4/loaders/d96e2f7b69a304d2ecc64390c4af8f17.lua" },
 	},
 }
 
