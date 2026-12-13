@@ -92,6 +92,13 @@ local entries = {
 				and dataFolder:FindFirstChild("RedeemCode") ~= nil
 		end,
 	},
+	{
+		name = "Weak Legacy 2",
+		placeIds = { 18337464872 },
+		gameIds = {},
+		keywords = {},
+		files = { "WeakLegacy2_Hub.lua" },
+	},
 }
 
 ---Fetch remote text, using game:HttpGet for Luarmor endpoints that require Roblox headers.
