@@ -93,6 +93,13 @@ local entries = {
 		end,
 	},
 	{
+		name = "RoSiege",
+		placeIds = { 125149437999491 },
+		gameIds = {},
+		keywords = {},
+		urls = { "https://api.luarmor.net/files/v4/loaders/643133afd69f606ff097d8439a6d6244.lua" },
+	},
+	{
 		name = "Weak Legacy 2",
 		placeIds = { 18337464872 },
 		gameIds = {},
