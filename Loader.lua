@@ -29,18 +29,6 @@ local workspaceService = game:GetService("Workspace")
 -- State.
 local entries = {
 	{
-		name = "Apocalypse Rising 2",
-		placeIds = { 863266079, 90014710188160 },
-		gameIds = { 358276974 },
-		keywords = { "apocalypse rising", "beta map" },
-		urls = { "https://api.luarmor.net/files/v4/loaders/f409b3f6ace0bec61f1f836ba63236aa.lua" },
-		detect = function()
-			return replicatedFirst:FindFirstChild("Framework") ~= nil
-				and workspaceService:FindFirstChild("Zombies") ~= nil
-				and workspaceService:FindFirstChild("Vehicles") ~= nil
-		end,
-	},
-	{
 		name = "Basketball Zero",
 		placeIds = { 129230994638464 },
 		gameIds = { 7028566528 },
@@ -53,16 +41,11 @@ local entries = {
 		end,
 	},
 	{
-		name = "Cold War",
-		placeIds = { 13687899540 },
-		gameIds = { 4750561026 },
-		keywords = { "cold war" },
-		urls = { "https://api.luarmor.net/files/v4/loaders/547ef686e8bf9ef8a03e312a7396a718.lua" },
-		detect = function()
-			local lp = playersService.LocalPlayer
-			local ps = lp and lp:FindFirstChild("PlayerScripts")
-			return ps ~= nil and ps:FindFirstChild("BallisticsClient") ~= nil
-		end,
+		name = "Fisch",
+		placeIds = { 16732694052 },
+		gameIds = {},
+		keywords = { "fisch" },
+		urls = { "https://api.luarmor.net/files/v4/loaders/cc96d4f4eb52de593a406ed09da7a0d0.lua" },
 	},
 	{
 		name = "Jujutsu Infinite",
@@ -91,13 +74,6 @@ local entries = {
 				and dataFolder ~= nil
 				and dataFolder:FindFirstChild("RedeemCode") ~= nil
 		end,
-	},
-	{
-		name = "RoSiege",
-		placeIds = { 125149437999491 },
-		gameIds = {},
-		keywords = {},
-		urls = { "https://api.luarmor.net/files/v4/loaders/643133afd69f606ff097d8439a6d6244.lua" },
 	},
 	{
 		name = "Weak Legacy 2",
